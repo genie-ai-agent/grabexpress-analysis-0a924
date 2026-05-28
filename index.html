@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>GrabExpress Vietnam — An End-to-End Analysis</title>
+<meta name="description" content="How GrabExpress works in Vietnam: the service, the drivers, the economics, and the numbers behind it." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="hero">
+  <div class="hero-grid">
+    <div class="hero-text">
+      <div class="kicker">
+        <span class="dot"></span>
+        Field study · Ho Chi Minh City · Hanoi
+      </div>
+      <h1>
+        <span class="line">The motorbike</span>
+        <span class="line accent">is the warehouse.</span>
+      </h1>
+      <p class="lede">
+        GrabExpress turned 300,000 Vietnamese xe máy riders into a same-day logistics network. No depots. No vans. Just an app, a green jacket, and a city that already moves at motorbike speed. Here's how it works, who delivers, and what it earns.
+      </p>
+      <div class="hero-stats">
+        <div class="stat"><span class="stat-num">$1.49B</span><span class="stat-lbl">Deliveries revenue, FY2024</span></div>
+        <div class="stat"><span class="stat-num">~300k</span><span class="stat-lbl">Driver-partners in Vietnam</span></div>
+        <div class="stat"><span class="stat-num">15–60<small>min</small></span><span class="stat-lbl">Same-city delivery window</span></div>
+      </div>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+      <svg viewBox="0 0 400 400" class="bike-svg">
+        <defs>
+          <linearGradient id="sun" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#FFD23F"/>
+            <stop offset="100%" stop-color="#FF6B35"/>
+          </linearGradient>
+        </defs>
+        <circle cx="200" cy="180" r="140" fill="url(#sun)"/>
+        <!-- motorbike silhouette -->
+        <g stroke="#0a0a0a" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="120" cy="290" r="34" fill="#0a0a0a"/>
+          <circle cx="280" cy="290" r="34" fill="#0a0a0a"/>
+          <circle cx="120" cy="290" r="10" fill="#FAF5E8" stroke="none"/>
+          <circle cx="280" cy="290" r="10" fill="#FAF5E8" stroke="none"/>
+          <path d="M120 290 L180 230 L240 230 L280 290" fill="#00A66B"/>
+          <path d="M180 230 L210 180 L260 180 L240 230" fill="#00A66B"/>
+          <rect x="260" y="160" width="38" height="38" rx="4" fill="#FF3B30" stroke="#0a0a0a"/>
+          <path d="M260 175 L298 175 M279 160 L279 198" stroke="#FAF5E8"/>
+          <!-- rider -->
+          <circle cx="205" cy="140" r="22" fill="#FAF5E8"/>
+          <path d="M205 162 L195 200 L220 200 L225 230" fill="#00A66B"/>
+          <path d="M195 200 L170 215"/>
+        </g>
+      </svg>
+      <div class="badge">xe máy ≡ logistics</div>
+    </div>
+  </div>
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track">
+      <span>HCMC</span><span>•</span><span>HANOI</span><span>•</span><span>DA NANG</span><span>•</span><span>HAI PHONG</span><span>•</span><span>CAN THO</span><span>•</span><span>BIEN HOA</span><span>•</span><span>NHA TRANG</span><span>•</span><span>HCMC</span><span>•</span><span>HANOI</span><span>•</span><span>DA NANG</span><span>•</span><span>HAI PHONG</span><span>•</span><span>CAN THO</span><span>•</span><span>BIEN HOA</span><span>•</span><span>NHA TRANG</span><span>•</span>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+  <section id="snapshot" class="section">
+    <div class="section-head">
+      <span class="sec-num">01</span>
+      <h2>Snapshot</h2>
+      <p class="sec-sub">The fast read before the deep dive.</p>
+    </div>
+    <div class="snap-grid" id="snap-grid"></div>
+  </section>
+
+  <section id="how" class="section alt">
+    <div class="section-head">
+      <span class="sec-num">02</span>
+      <h2>How a delivery actually works</h2>
+      <p class="sec-sub">Tap to ride to drop in four moves.</p>
+    </div>
+    <ol class="how-steps" id="how-steps"></ol>
+  </section>
+
+  <section id="tiers" class="section">
+    <div class="section-head">
+      <span class="sec-num">03</span>
+      <h2>The service tiers</h2>
+      <p class="sec-sub">Bicycles exist. Motorbikes do the work.</p>
+    </div>
+    <div class="tiers" id="tiers"></div>
+    <p class="footnote">A common misconception: GrabExpress in Vietnam is a <em>bicycle</em> delivery service. It isn't. The fleet is overwhelmingly <strong>motorbikes (xe máy)</strong>. Bicycles appear only on the small "Instant — Bike" tier in select cities for short, light parcels. The defining vehicle of the operation is the same one Vietnam already runs on.</p>
+  </section>
+
+  <section id="driver" class="section alt">
+    <div class="section-head">
+      <span class="sec-num">04</span>
+      <h2>How to become a delivery person</h2>
+      <p class="sec-sub">From sign-up to first ping in roughly a week.</p>
+    </div>
+    <div class="driver-path" id="driver-path"></div>
+    <div class="econ-card">
+      <h3>Driver economics</h3>
+      <ul id="econ-list"></ul>
+    </div>
+  </section>
+
+  <section id="speed" class="section">
+    <div class="section-head">
+      <span class="sec-num">05</span>
+      <h2>How fast people get deliveries</h2>
+      <p class="sec-sub">Real numbers from the Grab VN service spec.</p>
+    </div>
+    <div class="speed-grid" id="speed-grid"></div>
+  </section>
+
+  <section id="money" class="section alt">
+    <div class="section-head">
+      <span class="sec-num">06</span>
+      <h2>How much the company is making</h2>
+      <p class="sec-sub">Grab Holdings doesn't report Vietnam alone. The Deliveries segment is the proxy.</p>
+    </div>
+    <div class="money-grid" id="money-grid"></div>
+    <p class="footnote">Grab reports Deliveries (food + GrabExpress + GrabMart) as a single segment across eight Southeast Asian markets. Vietnam-only revenue is not broken out. What we know: Vietnam is one of Grab's two biggest markets by user base, Deliveries is the company's largest segment at 53% of revenue, and 2025 was the first year the parent posted a full-year profit.</p>
+  </section>
+
+  <section id="timeline" class="section">
+    <div class="section-head">
+      <span class="sec-num">07</span>
+      <h2>Timeline</h2>
+      <p class="sec-sub">From Kuala Lumpur taxi app to Vietnam's default courier.</p>
+    </div>
+    <ol class="timeline" id="timeline"></ol>
+  </section>
+
+  <section id="competition" class="section alt">
+    <div class="section-head">
+      <span class="sec-num">08</span>
+      <h2>Who else is on the road</h2>
+      <p class="sec-sub">Grab is dominant, not unchallenged.</p>
+    </div>
+    <div class="comp-grid" id="comp-grid"></div>
+  </section>
+
+  <section id="tensions" class="section">
+    <div class="section-head">
+      <span class="sec-num">09</span>
+      <h2>What isn't working</h2>
+      <p class="sec-sub">The unresolved questions under the green jacket.</p>
+    </div>
+    <div class="tensions" id="tensions"></div>
+  </section>
+
+  <section id="sources" class="section alt">
+    <div class="section-head">
+      <span class="sec-num">10</span>
+      <h2>Sources</h2>
+      <p class="sec-sub">Pulled 2026-05-28. Cross-checked across operator pages, SEC filings, academic studies, and driver interviews.</p>
+    </div>
+    <ul class="sources" id="sources"></ul>
+  </section>
+
+</main>
+
+<footer>
+  <div class="foot-grid">
+    <div>
+      <div class="logo">GRAB<span>EXPRESS</span></div>
+      <p>An independent analysis. Not affiliated with Grab Holdings.</p>
+    </div>
+    <div class="foot-meta">
+      <span>Snapshot: 2026-05-28</span>
+      <span>VN · SG · NYC</span>
+    </div>
+  </div>
+</footer>
+
+<script type="module" src="script.js"></script>
+</body>
+</html>
